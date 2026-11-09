@@ -19,6 +19,8 @@ export default function Faq() {
             return (
               <div key={item.question} className="overflow-hidden rounded-2xl bg-cream ring-1 ring-sand">
                 <button
+                  aria-expanded={isOpen}
+                  aria-controls={`faq-answer-${i}`}
                   onClick={() => setOpen(isOpen ? null : i)}
                   className="flex w-full items-center justify-between px-6 py-4 text-left"
                 >
@@ -32,7 +34,7 @@ export default function Faq() {
                   />
                 </button>
                 {isOpen && (
-                  <p className="px-6 pb-5 text-ink-soft">{item.answer}</p>
+                  <p id={`faq-answer-${i}`} className="px-6 pb-5 text-ink-soft">{item.answer}</p>
                 )}
               </div>
             )

@@ -122,3 +122,21 @@ click-the-vow/
 | Bespoke | $349 | $249 |
 
 To change a price, edit the numbers in `src/content.ts` under `tiers`.
+
+## Tier preview checks
+
+Run `npm run check:previews` to check all three previews in English and
+Burmese, tier section visibility, prices, map links, dress codes, and the
+homepage/About route rendering. Run `npx tsc --noEmit` for type checks.
+
+Invitation previews have a scoped ivory/gold design system so studio branding
+changes do not change their palettes. Essential uses Classic Ivory as-is;
+Signature uses Burmese Gold; Bespoke's blush/sage/gold styling is only an
+example of a custom design.
+
+RSVP forms are demos and send or save nothing. Signature/Bespoke sheet
+collection requires a connected live invitation. QR blocks are explicitly
+labeled placeholders. Guest photos only preview locally and are not uploaded.
+
+This checkout contains the studio website and its previews; it does not contain
+a separate `templates/invitation/` application or `src/config.ts` for one.

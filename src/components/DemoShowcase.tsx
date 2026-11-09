@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import type { ChangeEvent, FormEvent } from 'react'
 import {
   CalendarDays,
@@ -69,7 +69,7 @@ function Countdown({ dateISO, lang }: { dateISO: string; lang: 'en' | 'my' }) {
 function PhotoPlaceholder({ label, tall }: { label: string; tall?: boolean }) {
   return (
     <div
-      className={`flex items-center justify-center rounded-xl bg-gradient-to-br from-sand via-blush to-gold-soft text-center ${
+      className={`flex items-center justify-center rounded-xl preview-photo text-center ${
         tall ? 'h-56' : 'h-32'
       }`}
     >
@@ -81,13 +81,14 @@ function PhotoPlaceholder({ label, tall }: { label: string; tall?: boolean }) {
   )
 }
 
-function DemoRsvp({ names, lang }: { names: string; lang: 'en' | 'my' }) {
+function DemoRsvp({ names, lang, tierId }: { names: string; lang: 'en' | 'my'; tierId: DemoCouple['tierId'] }) {
   const rsvp = siteContent.demos.rsvp
   const my = siteContent.demos.burmeseLabels
   const [submitted, setSubmitted] = useState(false)
   const [guestName, setGuestName] = useState('')
   const options = lang === 'my' ? [my.rsvpAccept, my.rsvpDecline] : rsvp.options
-  const [attending, setAttending] = useState(options[0])
+  const [attending, setAttending] = useState('accept')
+  const basic = tierId === 'essential'
 
   const onSubmit = (e: FormEvent) => {
     e.preventDefault()
@@ -107,27 +108,30 @@ function DemoRsvp({ names, lang }: { names: string; lang: 'en' | 'my' }) {
         {lang === 'my' ? my.rsvpHeading : rsvp.heading}
       </h4>
       <p className="mt-1 text-xs text-ink-soft">
-        {lang === 'my' ? my.rsvpNote : rsvp.note}
+        {lang === 'my' ? (basic ? my.rsvpNoteBasic : my.rsvpNote) : (basic ? rsvp.noteBasic : rsvp.note)}
       </p>
       {submitted ? (
-        <p className="mt-3 rounded-lg bg-sage/20 p-3 text-sm font-medium text-ink">
+        <p role="status" className="mt-3 rounded-lg bg-sage/20 p-3 text-sm font-medium text-ink">
           {thanks}
         </p>
       ) : (
         <form onSubmit={onSubmit} className="mt-3 space-y-2">
           <input
+            aria-label={lang === 'my' ? my.rsvpNamePlaceholder : rsvp.namePlaceholder}
+            autoComplete="name"
             value={guestName}
             onChange={(e) => setGuestName(e.target.value)}
             placeholder={lang === 'my' ? my.rsvpNamePlaceholder : rsvp.namePlaceholder}
             className="w-full rounded-lg border border-sand bg-white px-3 py-2 text-sm outline-none focus:border-gold"
           />
           <select
+            aria-label={lang === 'my' ? my.attendance : siteContent.demos.labels.attendance}
             value={attending}
             onChange={(e) => setAttending(e.target.value)}
             className="w-full rounded-lg border border-sand bg-white px-3 py-2 text-sm outline-none focus:border-gold"
           >
-            {options.map((option) => (
-              <option key={option}>{option}</option>
+            {options.map((option, index) => (
+              <option key={index} value={index === 0 ? 'accept' : 'decline'}>{option}</option>
             ))}
           </select>
           <button
@@ -146,10 +150,15 @@ function GuestPhotoUpload({ note, lang }: { note: string; lang: 'en' | 'my' }) {
   const labels = siteContent.demos.labels
   const my = siteContent.demos.burmeseLabels
   const [photos, setPhotos] = useState<string[]>([])
+  const photoUrls = useRef<string[]>([])
+  useEffect(() => () => photoUrls.current.forEach(url => URL.revokeObjectURL(url)), [])
 
   const onFiles = (e: ChangeEvent<HTMLInputElement>) => {
     const files = Array.from(e.target.files ?? [])
-    setPhotos((prev) => [...prev, ...files.map((f) => URL.createObjectURL(f))])
+    const urls = files.filter(file => file.type.startsWith('image/')).map(file => URL.createObjectURL(file))
+    photoUrls.current.push(...urls)
+    setPhotos(prev => [...prev, ...urls])
+    e.target.value = ''
   }
 
   return (
@@ -178,27 +187,27 @@ function GuestPhotoUpload({ note, lang }: { note: string; lang: 'en' | 'my' }) {
   )
 }
 
-function DemoInvitation({ couple }: { couple: DemoCouple }) {
+export function DemoInvitation({ couple, initialLanguage = 'en' }: { couple: DemoCouple; initialLanguage?: 'en' | 'my' }) {
   const { burmeseLabels, labels } = siteContent.demos
-  const [lang, setLang] = useState<'en' | 'my'>('en')
+  const [lang, setLang] = useState<'en' | 'my'>(initialLanguage)
   const isBespoke = couple.tierId === 'bespoke'
+  const hasSignature = couple.tierId !== 'essential'
 
   const label = (en: string, my: string) => (lang === 'my' ? my : en)
   /** Couple content in Burmese when the toggle is on, English otherwise. */
   const myText = (en: string, my?: string) => (lang === 'my' && my ? my : en)
 
   return (
-    <div className="space-y-5 px-4 py-6 text-center">
+    <div lang={lang} data-tier={couple.tierId} className={`invitation-preview invitation-${couple.tierId} space-y-5 px-4 py-6 text-center`}>
       {/* cover */}
-      <div>
+      <div className="invitation-cover">
         <p className="text-[10px] font-semibold uppercase tracking-[0.3em] text-gold-deep">
           {label(labels.coverLine, labels.coverLineMyanmar)}
         </p>
         <h3 className="mt-2 font-display text-3xl font-bold leading-tight text-ink">
           {couple.names}
         </h3>
-        <p className="mt-1 text-sm text-ink-soft">{couple.dateLabel}</p>
-        <p className="mt-1 text-xs italic text-gold-deep">{couple.theme}</p>
+        <p className="mt-1 text-sm text-ink-soft">{myText(couple.dateLabel, couple.dateLabelMy)}</p>
       </div>
 
       <PhotoPlaceholder label={label(labels.couplePhoto, burmeseLabels.couplePhoto)} tall />
@@ -227,6 +236,12 @@ function DemoInvitation({ couple }: { couple: DemoCouple }) {
         </p>
         <p className="mt-1 text-sm text-ink">{couple.venue}</p>
         <p className="text-sm text-ink-soft">{couple.city}</p>
+        <a className="mt-3 inline-block text-xs font-semibold text-gold-deep underline underline-offset-4" href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${couple.venue}, ${couple.city}`)}`} target="_blank" rel="noopener noreferrer">{label(labels.mapLink, burmeseLabels.mapLink)}</a>
+      </div>
+
+      <div className="rounded-xl bg-cream p-4">
+        <h4 className="font-display text-lg font-bold text-ink">{label(labels.dressCode, burmeseLabels.dressCode)}</h4>
+        <p className="mt-2 text-xs text-ink-soft">{myText(couple.dressCode, couple.dressCodeMy)}</p>
       </div>
 
       {/* timeline */}
@@ -261,7 +276,7 @@ function DemoInvitation({ couple }: { couple: DemoCouple }) {
             {couple.events.map((event) => (
               <div key={event.title} className="rounded-xl bg-cream p-3">
                 <p className="text-xs font-bold uppercase tracking-wide text-gold-deep">
-                  {event.date}
+                  {myText(event.date, event.dateMy)}
                 </p>
                 <p className="text-sm font-semibold text-ink">{myText(event.title, event.titleMy)}</p>
                 <p className="text-xs text-ink-soft">{myText(event.detail, event.detailMy)}</p>
@@ -272,28 +287,25 @@ function DemoInvitation({ couple }: { couple: DemoCouple }) {
       )}
 
       {/* signature story + entourage + registry */}
-      {couple.story.length > 0 && (
+      {hasSignature && couple.story.length > 0 && (
         <div className="text-left">
           <p className="text-center font-display text-lg font-bold text-ink">
             {label(labels.ourStory, burmeseLabels.ourStory)}
           </p>
           <div className="mt-2 space-y-3">
-            {couple.story.map((m) => (
-              <div key={m.year}>
+            {couple.story.map((m, index) => (
+              <div key={m.year} className="space-y-2">
+                <PhotoPlaceholder label={label(labels.storyPhoto, burmeseLabels.storyPhoto).replace('{number}', String(index + 1))} />
                 <p className="text-xs font-bold text-gold-deep">{m.year}</p>
                 <p className="text-sm font-semibold text-ink">{myText(m.title, m.titleMy)}</p>
                 <p className="text-xs text-ink-soft">{myText(m.text, m.textMy)}</p>
               </div>
             ))}
           </div>
-          <div className="mt-3 grid grid-cols-2 gap-2">
-            <PhotoPlaceholder label={label(labels.storyPhoto1, burmeseLabels.storyPhoto1)} />
-            <PhotoPlaceholder label={label(labels.storyPhoto2, burmeseLabels.storyPhoto2)} />
-          </div>
         </div>
       )}
 
-      {couple.entourage.length > 0 && (
+      {hasSignature && couple.entourage.length > 0 && (
         <div className="rounded-xl bg-cream p-4 text-left">
           <p className="flex items-center justify-center gap-1.5 font-display text-lg font-bold text-ink">
             <Users className="h-4 w-4 text-gold-deep" /> {label(labels.entourage, burmeseLabels.entourage)}
@@ -309,21 +321,19 @@ function DemoInvitation({ couple }: { couple: DemoCouple }) {
         </div>
       )}
 
-      {couple.registryNote && (
+      {hasSignature && couple.registryNote && (
         <div className="rounded-xl bg-cream p-4">
           <p className="flex items-center justify-center gap-1.5 font-display text-lg font-bold text-ink">
             <Gift className="h-4 w-4 text-gold-deep" /> {label(labels.gifts, burmeseLabels.gifts)}
           </p>
           <p className="mt-1 text-xs text-ink-soft">{myText(couple.registryNote, couple.registryNoteMy)}</p>
-          <div className="mx-auto mt-3 flex h-20 w-20 items-center justify-center rounded-lg bg-white ring-1 ring-sand">
-            <p className="px-2 text-center text-[10px] font-medium text-ink-soft">
-              {label(labels.giftQr, burmeseLabels.giftQr)}
-            </p>
+          <div className="mt-3 grid grid-cols-2 gap-3">
+            {[label(labels.giftQrVenmo, burmeseLabels.giftQrVenmo), label(labels.giftQrZelle, burmeseLabels.giftQrZelle)].map(text => <div key={text} className="flex min-h-24 items-center justify-center rounded-lg border border-dashed border-sand bg-white p-3 text-[10px] text-ink-soft">{text}</div>)}
           </div>
         </div>
       )}
 
-      <DemoRsvp names={couple.names} lang={lang} />
+      <DemoRsvp names={couple.names} lang={lang} tierId={couple.tierId} />
 
       {isBespoke && couple.photoBoothNote && (
         <div className="rounded-xl bg-cream p-4">
@@ -348,7 +358,7 @@ function DemoInvitation({ couple }: { couple: DemoCouple }) {
 
       <p className="flex items-center justify-center gap-1 pb-2 text-xs text-ink-soft">
         <Heart className="h-3 w-3 text-gold" fill="currentColor" />
-        {couple.names} · {couple.dateLabel}
+        {couple.names} · {myText(couple.dateLabel, couple.dateLabelMy)}
       </p>
     </div>
   )
@@ -360,6 +370,7 @@ export default function DemoShowcase() {
     'signature',
   )
   const couple = demos.couples.find((c) => c.tierId === activeId) ?? demos.couples[0]
+  const preview = demos.preview.tiers[activeId]
   const tier = tiers.tiers.find((t) => t.id === activeId) ?? tiers.tiers[0]
 
   return (
@@ -377,6 +388,8 @@ export default function DemoShowcase() {
           {tiers.tiers.map((t) => (
             <button
               key={t.id}
+              aria-pressed={activeId === t.id}
+              aria-controls="tier-preview"
               onClick={() => setActiveId(t.id)}
               className={`rounded-full px-5 py-2 text-sm font-medium transition-colors ${
                 activeId === t.id
@@ -389,19 +402,21 @@ export default function DemoShowcase() {
           ))}
         </div>
 
-        <div className="mx-auto mt-8 flex max-w-3xl flex-col items-center gap-8 md:flex-row md:items-start">
+        <p className="mx-auto mt-5 max-w-2xl text-center text-xs text-ink-soft">{demos.preview.demoNotice}</p>
+        <div id="tier-preview" className="mx-auto mt-8 flex max-w-4xl flex-col items-center gap-10 lg:flex-row lg:items-start">
           {/* phone frame */}
-          <div className="w-[340px] shrink-0 overflow-hidden rounded-[2.5rem] bg-white shadow-xl ring-8 ring-ink">
+          <div className="w-full max-w-[340px] shrink-0 overflow-hidden rounded-[2.5rem] bg-white shadow-xl ring-8 ring-ink">
             <div className="flex items-center justify-center bg-ink py-2">
               <span className="h-5 w-24 rounded-full bg-ink-soft/40" aria-hidden="true" />
             </div>
-            <div className="max-h-[620px] overflow-y-auto">
+            <div key={activeId} className="max-h-[620px] overflow-y-auto overscroll-contain" tabIndex={0} aria-label={siteContent.demos.labels.invitationPreview}>
               <DemoInvitation couple={couple} />
             </div>
           </div>
 
           {/* tier facts beside the phone */}
-          <div className="w-full max-w-sm">
+          <div className="w-full max-w-lg">
+            {activeId === 'signature' && <p className="mb-3 text-xs font-semibold text-gold-deep">{demos.preview.popular}</p>}
             <p className="text-xs font-semibold uppercase tracking-[0.25em] text-gold-deep">
               {couple.theme}
             </p>
@@ -409,6 +424,9 @@ export default function DemoShowcase() {
               {tier.name} — {couple.names}
             </h3>
             <p className="mt-2 text-ink-soft">{couple.themeNote}</p>
+            <p className="mt-3 text-sm font-medium text-ink">{preview.summary}</p>
+            <p className="mt-4 text-xs font-semibold uppercase tracking-wide text-gold-deep">{demos.preview.design}</p>
+            <p className="mt-1 text-sm text-ink-soft">{preview.design}</p>
             <p className="mt-1 text-sm text-ink-soft">
               {couple.dateLabel} · {couple.venue}, {couple.city}
             </p>
@@ -419,17 +437,24 @@ export default function DemoShowcase() {
               <span className="text-lg text-ink-soft line-through">${tier.price}</span>
               <span className="text-sm text-ink-soft">{tiers.currency}</span>
             </div>
-            <ul className="mt-4 space-y-2">
-              {tier.features.slice(0, 5).map((f) => (
+            <p className="mt-5 text-xs font-semibold uppercase tracking-wide text-gold-deep">{demos.preview.includes}</p>
+            <ul className="mt-3 space-y-2">
+              {tier.features.map((f) => (
                 <li key={f} className="flex items-start gap-2 text-sm text-ink-soft">
                   <Heart className="mt-0.5 h-4 w-4 shrink-0 text-gold" fill="currentColor" />
                   {f}
                 </li>
               ))}
             </ul>
+            {preview.excludes.length > 0 && <div className="mt-5 border-t border-sand pt-4"><p className="text-xs font-semibold uppercase tracking-wide text-ink-soft">{demos.preview.excludes}</p><ul className="mt-2 space-y-1">{preview.excludes.map(item => <li key={item} className="text-xs text-ink-soft">{item}</li>)}</ul></div>}
+            <p className="mt-4 text-sm text-ink"><strong>{demos.preview.bestFor}: </strong>{tier.bestFor}</p>
             <p className="mt-4 text-sm text-ink-soft">
               {tier.delivery} · {tier.revisions} · {tier.liveFor}
             </p>
+            <p className="mt-3 text-xs text-ink-soft">{tiers.foundingNote}</p>
+            <p className="mt-3 text-xs text-ink-soft">{tiers.paymentNote}</p>
+            <p className="mt-2 text-xs text-ink-soft">{tiers.wordingNote}</p>
+            <p className="mt-4 text-xs italic text-gold-deep">{demos.preview.scrollHint}</p>
             <a
               href="#contact"
               className="mt-5 inline-block rounded-full bg-gold px-6 py-3 font-medium text-white transition-colors hover:bg-gold-deep"

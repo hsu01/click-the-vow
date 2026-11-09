@@ -97,6 +97,7 @@ export default function Tiers() {
             )
           })}
         </div>
+        <div className="mx-auto mt-9 max-w-3xl text-center text-xs text-ink-soft"><p>{tiers.paymentNote}</p><p className="mt-2">{tiers.wordingNote}</p></div>
       </div>
     </section>
   )
