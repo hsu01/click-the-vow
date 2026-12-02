@@ -9,6 +9,7 @@ export default function Faq() {
   return (
     <section id="faq" className="bg-ivory py-16 md:py-20">
       <div className="mx-auto max-w-3xl px-6">
+        <p className="eyebrow section-eyebrow">{faq.eyebrow}</p>
         <h2 className="text-center font-display text-3xl font-bold text-ink md:text-4xl">
           {faq.heading}
         </h2>
@@ -17,7 +18,7 @@ export default function Faq() {
           {faq.items.map((item, i) => {
             const isOpen = open === i
             return (
-              <div key={item.question} className="overflow-hidden rounded-2xl bg-cream ring-1 ring-sand">
+              <div key={item.question} data-open={isOpen} className="faq-item overflow-hidden rounded-2xl bg-cream ring-1 ring-sand">
                 <button
                   aria-expanded={isOpen}
                   aria-controls={`faq-answer-${i}`}

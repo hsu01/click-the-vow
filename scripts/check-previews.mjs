@@ -18,29 +18,33 @@ for (const couple of couples) {
   for (const language of ['en', 'my']) {
     const html = render({ couple, initialLanguage: language })
     const text = language === 'en' ? labels : burmeseLabels
-    for (const label of [text.dressCode, text.mapLink, language === 'en' ? siteContent.demos.rsvp.heading : text.rsvpHeading]) assert.ok(html.includes(label), `${couple.tierId}/${language}: missing ${label}`)
+    for (const label of [text.dressCode, text.mapLink]) assert.ok(html.includes(label), `${couple.tierId}/${language}: missing ${label}`)
+    assert.equal(html.includes('<form'), couple.tierId === 'premium')
     assert.ok(html.includes('https://www.google.com/maps/search/?api=1'))
     assert.equal(couple.timeline.length, 4)
     assert.ok(html.includes(language === 'en' ? labels.toggleToBurmese : labels.toggleToEnglish))
-    for (const section of ['ourStory', 'entourage', 'gifts']) assert.equal(html.includes(text[section]), couple.tierId !== 'essential', `${couple.tierId}/${language}: incorrect ${section} visibility`)
-    for (const section of ['photoBooth', 'guestPhotos', 'threeDays']) assert.equal(html.includes(text[section]), couple.tierId === 'bespoke', `${couple.tierId}/${language}: incorrect ${section} visibility`)
-    if (couple.tierId !== 'essential') {
+    for (const section of ['entourage', 'gifts']) assert.equal(html.includes(text[section]), couple.tierId !== 'essential', `${couple.tierId}/${language}: incorrect ${section} visibility`)
+    for (const section of ['eventsTimeline', 'ourStory']) assert.equal(html.includes(text[section]), couple.tierId === 'premium', `${couple.tierId}/${language}: incorrect ${section} visibility`)
+    if (couple.tierId === 'premium') {
       assert.equal(couple.story.length, 3)
       for (const number of [1, 2, 3]) assert.ok(html.includes(text.storyPhoto.replace('{number}', number)))
+    }
+    if (couple.tierId !== 'essential') {
       for (const label of [text.giftQrVenmo, text.giftQrZelle]) assert.ok(html.includes(label))
     }
-    assert.ok(html.includes(language === 'en' ? (couple.tierId === 'essential' ? siteContent.demos.rsvp.noteBasic : siteContent.demos.rsvp.note) : (couple.tierId === 'essential' ? text.rsvpNoteBasic : text.rsvpNote)))
+    if (couple.tierId === 'premium') assert.ok(html.includes(language === 'en' ? siteContent.demos.rsvp.note : text.rsvpNote))
     console.log(`${couple.tierId}/${language}: sections, translations, map, dress code, RSVP disclaimer passed`)
   }
 }
 // Tier controls gate features even if higher-tier content is accidentally supplied.
 const essentialWithExtras = { ...couples[2], tierId: 'essential' }
 const guarded = render({ couple: essentialWithExtras })
-for (const label of [labels.ourStory, labels.entourage, labels.gifts, labels.threeDays, labels.guestPhotos, labels.photoBooth]) assert.ok(!guarded.includes(label))
+for (const label of [labels.ourStory, labels.entourage, labels.gifts, labels.eventsTimeline]) assert.ok(!guarded.includes(label))
 for (const path of ['/', '/about', '/about/']) {
   globalThis.window = { location: { pathname: path } }
   const html = renderToStaticMarkup(React.createElement(App))
-  assert.ok(html.includes(path === '/' ? 'id="tier-preview"' : 'id="about-title"'))
+  if (path === '/') assert.ok(!html.includes('id="tier-preview"'))
+  assert.ok(html.includes(path === '/' ? 'id="pricing"' : 'id="about-title"'))
 }
 assert.deepEqual(siteContent.tiers.tiers.map(tier => [tier.price, tier.foundingPrice]), [[79, 59], [179, 129], [349, 249]])
 console.log('Tier guards, prices, homepage, and About routes passed')

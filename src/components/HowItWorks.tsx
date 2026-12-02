@@ -9,6 +9,7 @@ export default function HowItWorks() {
   return (
     <section id="how-it-works" className="bg-cream py-16 md:py-20">
       <div className="mx-auto max-w-6xl px-6">
+        <p className="eyebrow section-eyebrow">{howItWorks.eyebrow}</p>
         <h2 className="text-center font-display text-3xl font-bold text-ink md:text-4xl">
           {howItWorks.heading}
         </h2>
@@ -21,7 +22,7 @@ export default function HowItWorks() {
             return (
               <div
                 key={step.title}
-                className="rounded-2xl bg-ivory p-7 shadow-sm ring-1 ring-sand"
+                className="process-card rounded-2xl bg-ivory p-7 shadow-sm ring-1 ring-sand"
               >
                 <div className="flex items-center gap-3">
                   <span className="flex h-11 w-11 items-center justify-center rounded-full bg-gold text-white">

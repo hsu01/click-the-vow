@@ -1,8 +1,8 @@
 /**
  * ============================================================
- * CLICK THE VOW — ALL WEBSITE TEXT LIVES IN THIS FILE ONLY
+ * CLICK THE VOW. ALL WEBSITE TEXT LIVES IN THIS FILE ONLY
  * ------------------------------------------------------------
- * To change any words on the website — English or Burmese —
+ * To change any words on the website. English or Burmese ,
  * edit this file and nothing else. Every component on the site
  * reads its text from `siteContent` below.
  *
@@ -13,14 +13,12 @@
  */
 
 export interface Tier {
-  id: 'essential' | 'signature' | 'bespoke';
+  id: 'essential' | 'signature' | 'premium';
   name: string;
   tagline: string;
   price: number;
   foundingPrice: number;
   delivery: string;
-  revisions: string;
-  liveFor: string;
   bestFor: string;
   features: string[];
 }
@@ -29,13 +27,13 @@ export interface TimelineEvent {
   time: string;
   title: string;
   detail: string;
-  /** DRAFT Burmese — rewrite in your own natural Burmese */
+  /** DRAFT Burmese, rewrite in your own natural Burmese */
   titleMy?: string;
   detailMy?: string;
 }
 
 export interface DemoCouple {
-  tierId: 'essential' | 'signature' | 'bespoke';
+  tierId: 'essential' | 'signature' | 'premium';
   names: string;
   dateLabel: string;
   dateLabelMy?: string;
@@ -51,13 +49,9 @@ export interface DemoCouple {
   story: { year: string; title: string; text: string; titleMy?: string; textMy?: string }[];
   entourage: { role: string; names: string; roleMy?: string }[];
   registryNote: string;
-  /** DRAFT Burmese — rewrite in your own natural Burmese */
+  /** DRAFT Burmese, rewrite in your own natural Burmese */
   registryNoteMy?: string;
   events?: { date: string; dateMy?: string; title: string; detail: string; titleMy?: string; detailMy?: string }[];
-  photoBoothNote?: string;
-  photoBoothNoteMy?: string;
-  guestPhotosNote?: string;
-  guestPhotosNoteMy?: string;
 }
 
 export interface FaqItem {
@@ -73,20 +67,30 @@ export const siteContent = {
   },
 
   studio: {
-    announcement: 'A little launch celebration — founding prices for our first 10 couples.',
+    announcement: 'A little launch celebration, founding prices for our first 10 couples.',
     offerLink: 'Explore the collections',
     descriptor: 'DIGITAL WEDDING STUDIO',
-    heroLine: 'A beautiful beginning.',
-    heroAccent: 'One unforgettable link.',
+    heroLine: 'Big love.',
+    heroAccent: 'Little link.',
     assurances: ['Made for your story', 'Mobile friendly', 'One-time payment'],
-    artCaption: 'THOUGHTFULLY CRAFTED. JOYFULLY SHARED.',
-    artNote: 'The invitation is just the beginning.',
-    artNoteDetail: 'Discover your guests’ experience',
+    artCaption: 'A LITTLE SOMETHING TO FALL IN LOVE WITH',
+    cardLabel: 'a love story, online',
+    cardEyebrow: 'TOGETHER IS A BEAUTIFUL PLACE TO BE',
+    cardNameOne: 'Thinzar',
+    cardNameTwo: 'Hein',
+    cardMessage: 'The wedding that started it all.',
+    cardOpen: 'Open their invitation',
+    stampLineOne: 'made with',
+    stampLineTwo: 'a little love',
+    cursorNote: 'you’re invited!',
+    artNote: 'A little link. A lovely first impression.',
+    artNoteDetail: 'Open an invitation and imagine yours.',
     strip: ['Made with love', 'Burmese + English options', 'Designed for every screen', 'Your day, all in one place'],
     eyebrow: 'A SMALL STUDIO. A PERSONAL APPROACH.',
     heading: 'All the little details. Beautifully together.',
-    description: 'We turn your wedding details into a welcoming digital home for your celebration — easy to share, lovely to explore, and thoughtfully made for the people you love.',
+    description: 'We turn your wedding details into a welcoming digital home for your celebration, easy to share, lovely to explore, and thoughtfully made for the people you love.',
     explore: 'Experience a sample invitation',
+    exploreUrl: 'https://thinzarandhein.com/',
     features: [
       { title: 'Open. Smile. You’re invited.', text: 'One link opens right on your guests’ phones. No downloads, accounts, or complicated steps.' },
       { title: 'In the words that feel like home.', text: 'Burmese and English invitations in every tier help bring your families together.' },
@@ -99,7 +103,7 @@ export const siteContent = {
     portrait: '/hsu-founder.jpg',
     projectUrl: 'https://thinzarandhein.com',
     en: {
-      title: 'About Hsu — Click the Vow',
+      title: 'About Hsu | Click the Vow',
       description: 'Meet Hsu, the founder of Click the Vow, and discover the family wedding that inspired a digital wedding invitation studio.',
       eyebrow: 'ABOUT THE FOUNDER',
       hero: 'A little love, behind every click.',
@@ -111,7 +115,7 @@ export const siteContent = {
       portraitCaption: 'Hsu · Founder & designer, Click the Vow',
       storyLabel: '01 / THE BEGINNING',
       storyHeading: 'How It All Started',
-      storyText: 'Click the Vow started with a personal project — creating a wedding invitation website for my older sister’s wedding. What began as a little way to contribute to her special day turned into something I genuinely loved doing.',
+      storyText: 'Click the Vow started with a personal project, creating a wedding invitation website for my older sister’s wedding. What began as a little way to contribute to her special day turned into something I genuinely loved doing.',
       storyEnd: 'That’s how Click the Vow came to life.',
       visionLabel: '02 / THE VISION',
       visionHeading: 'Why Click the Vow',
@@ -120,7 +124,7 @@ export const siteContent = {
       homeLabel: '03 / MY ROOTS',
       homeHeading: 'A Touch of Home',
       homeText: 'As someone from Myanmar living in the US, I also wanted to create something for Burmese couples who want to celebrate their traditions while embracing a modern, digital experience.',
-      homeDetail: 'With Burmese-English invitations, I hope to help couples share their joy in the languages that feel like home — and bring the people they love a little closer.',
+      homeDetail: 'With Burmese-English invitations, I hope to help couples share their joy in the languages that feel like home, and bring the people they love a little closer.',
       projectLabel: 'THE FIRST CHAPTER',
       projectHeading: 'Where It Began',
       projectText: 'My older sister’s wedding website was the first chapter of this story. A personal project made with love, and the spark that inspired Click the Vow.',
@@ -136,20 +140,20 @@ export const siteContent = {
       closing: 'Every love story deserves a beautiful beginning.',
       collections: 'Explore Collections',
       contact: 'Let’s talk about your day',
-      toggle: 'မြန်မာ — Read in Burmese',
+      toggle: 'မြန်မာ. Read in Burmese',
       navLabel: 'Main navigation',
       openMenu: 'Open navigation',
       closeMenu: 'Close navigation',
       navLinks: ['How it works', 'Pricing', 'See demos', 'FAQ', 'About', 'Contact'],
       navCta: 'Book yours',
       descriptor: 'DIGITAL WEDDING STUDIO',
-      announcement: 'A little launch celebration — founding prices for our first 10 couples.',
+      announcement: 'A little launch celebration, founding prices for our first 10 couples.',
       offerLink: 'Explore the collections',
-      footerLine: 'Click the Vow — digital wedding invitations, made with love for Burmese couples in the USA and around the world.',
+      footerLine: 'Click the Vow: digital wedding invitations, made with love for Burmese couples in the USA and around the world.',
       footerNote: 'Prices in US dollars. One payment, no subscription.',
     },
     my: {
-      title: 'Hsu အကြောင်း — Click the Vow',
+      title: 'Hsu အကြောင်း. Click the Vow',
       description: 'Click the Vow ကို စတင်ခဲ့သူ Hsu နဲ့ ဒီခရီးလေးရဲ့ အစဖြစ်ခဲ့တဲ့ အစ်မရဲ့ မင်္ဂလာဖိတ်စာအကြောင်း သိကြရအောင်။',
       eyebrow: 'ဖန်တီးသူရဲ့ အကြောင်း',
       hero: 'Click တိုင်းရဲ့ နောက်ကွယ်မှာ ချစ်ခြင်းမေတ္တာလေး ရှိတယ်။',
@@ -186,16 +190,16 @@ export const siteContent = {
       closing: 'အချစ်ဇာတ်လမ်းတိုင်းမှာ လှပတဲ့ အစလေးတစ်ခု ရှိသင့်ပါတယ်။',
       collections: 'ဖိတ်စာပုံစံများ ကြည့်မယ်',
       contact: 'သင်တို့ရဲ့ နေ့ထူးနေ့မြတ်အကြောင်း ပြောပြပါ',
-      toggle: 'English — Read in English',
+      toggle: 'English. Read in English',
       navLabel: 'အဓိက လမ်းညွှန်',
       openMenu: 'မီနူးဖွင့်မယ်',
       closeMenu: 'မီနူးပိတ်မယ်',
       navLinks: ['မှာယူပုံ အဆင့်ဆင့်', 'စျေးနှုန်းများ', 'နမူနာများ', 'သိလိုသည်များ', 'ဖန်တီးသူအကြောင်း', 'ဆက်သွယ်ရန်'],
       navCta: 'ဖိတ်စာ အပ်မယ်',
       descriptor: 'ဒစ်ဂျစ်တယ် မင်္ဂလာဖိတ်စာ စတူဒီယို',
-      announcement: 'စတင်ဖွင့်လှစ်တဲ့ အထိမ်းအမှတ် — ပထမဆုံး စုံတွဲ ၁၀ တွဲအတွက် အထူးစျေးနှုန်းများ။',
+      announcement: 'စတင်ဖွင့်လှစ်တဲ့ အထိမ်းအမှတ်. ပထမဆုံး စုံတွဲ ၁၀ တွဲအတွက် အထူးစျေးနှုန်းများ။',
       offerLink: 'ဖိတ်စာ အစီအစဉ်များ ကြည့်မယ်',
-      footerLine: 'Click the Vow — အမေရိကန်နဲ့ ကမ္ဘာတစ်ဝန်းက မြန်မာစုံတွဲတွေအတွက် ချစ်ခြင်းမေတ္တာနဲ့ ဖန်တီးထားတဲ့ ဒစ်ဂျစ်တယ် မင်္ဂလာဖိတ်စာများ။',
+      footerLine: 'Click the Vow. အမေရိကန်နဲ့ ကမ္ဘာတစ်ဝန်းက မြန်မာစုံတွဲတွေအတွက် ချစ်ခြင်းမေတ္တာနဲ့ ဖန်တီးထားတဲ့ ဒစ်ဂျစ်တယ် မင်္ဂလာဖိတ်စာများ။',
       footerNote: 'စျေးနှုန်းများကို အမေရိကန်ဒေါ်လာဖြင့် ဖော်ပြထားပါတယ်။ တစ်ကြိမ်သာ ပေးချေရပြီး လစဉ်ကြေး မရှိပါ။',
     },
   },
@@ -204,7 +208,7 @@ export const siteContent = {
     links: [
       { label: 'How it works', href: '#how-it-works' },
       { label: 'Pricing', href: '#pricing' },
-      { label: 'See demos', href: '#demos' },
+      { label: 'See sample', href: 'https://thinzarandhein.com/' },
       { label: 'FAQ', href: '#faq' },
       { label: 'About', href: '/about' },
       { label: 'Contact', href: '#contact' },
@@ -213,44 +217,46 @@ export const siteContent = {
   },
 
   hero: {
-    eyebrow: 'For your people. For your once-in-a-lifetime day.',
+    eyebrow: 'YOUR LOVE STORY HAS A NEW ADDRESS.',
     heading: 'Your wedding, in one beautiful link',
     subheading:
-      'Digital wedding invitations with the warmth of a personal letter. Your story, celebration details, and guest replies — brought together in one beautiful place.',
-    ctaPrimary: 'See live demos',
+      'Wedding invitations with a little more you. Thoughtful details, a touch of home, and a lovely link your people will love opening.',
+    ctaPrimary: 'Take a little peek',
     ctaSecondary: 'See pricing',
-    note: 'Made by hand for each couple — no templates sent as files, no apps to download.',
+    note: 'Made by hand for each couple, no templates sent as files, no apps to download.',
   },
 
   howItWorks: {
-    heading: 'How it works',
-    subheading: 'Three easy steps from first message to your guests replying.',
+    eyebrow: 'FROM “WE’RE ENGAGED” TO “YOU’RE INVITED”',
+    heading: 'A little hello. A lovely beginning.',
+    subheading: 'Three easy steps from first message to sharing your invitation.',
     stepLabel: 'Step',
     steps: [
       {
         title: 'Pick your tier',
-        text: 'Choose Essential, Signature, or Bespoke. Message us on Facebook and tell us your date — we hold your spot with a 50% deposit.',
+        text: 'Choose Essential, Signature, or Premium. Message us on Facebook and tell us your date, we hold your spot with a 50% deposit.',
       },
       {
         title: 'Send your details',
-        text: 'Your names, date, venue, photos, and story — in plain words, in English, Burmese, or both. We build your invitation around them.',
+        text: 'Your names, date, venue, photos, and package details in plain words, in English, Burmese, or both. We build your invitation around them.',
       },
       {
         title: 'Share one link',
-        text: 'Send your link by Messenger, text, or email. Guests open it, read everything, and reply — no app, no account, no paper.',
+        text: 'Send your link by Messenger, text, or email. Guests open it and explore your wedding details, no app, no account, no paper.',
       },
     ],
   },
 
   tiers: {
+    eyebrow: 'PICK YOUR KIND OF LOVELY',
     heading: 'Find the invitation that feels like you',
     subheading:
-      'One payment, no subscription. Founding prices for our first 10 couples — after that, regular prices apply.',
-    // DRAFT — rewrite in your own natural Burmese
+      'One payment, no subscription. Founding prices for our first 10 couples, after that, regular prices apply.',
+    // DRAFT, rewrite in your own natural Burmese
     headingMyanmar: 'စျေးနှုန်းများ',
-    foundingNote: 'Founding offer — first 10 couples only',
+    foundingNote: 'Founding offer, first 10 couples only',
     paymentNote: 'Prices in USD only. 50% deposit / 50% before the live link. Zelle or Venmo in the US; Wise in USD for other countries.',
-    wordingNote: 'Wording changes — names, times, and spellings — are always free until the day.',
+    wordingNote: 'Wording changes, including names, times, and spellings, are always free until the day.',
     mostPopular: 'Most popular',
     currency: 'USD',
     choosePrefix: 'Choose',
@@ -259,19 +265,16 @@ export const siteContent = {
       {
         id: 'essential',
         name: 'Essential',
-        tagline: 'Beautiful and simple — everything you need in one page.',
+        tagline: 'Beautiful and simple, with your wedding details in one page.',
         price: 79,
         foundingPrice: 59,
         delivery: 'Ready in 3–5 days',
-        revisions: '1 revision round',
-        liveFor: 'Live for 6 months',
         bestFor: 'Couples who want it simple and fast.',
         features: [
-          'One-page invitation in Classic Ivory — theme as-is',
+          'One-page invitation in Classic Ivory, theme as-is',
           'Your names, date, photo, and countdown',
           'Venue, map link, and dress code',
           'Day timeline',
-          'Simple RSVP form',
           'Burmese + English toggle',
           'One link to share with all your guests',
         ],
@@ -279,39 +282,43 @@ export const siteContent = {
       {
         id: 'signature',
         name: 'Signature',
-        tagline: 'The full invitation — the one most couples choose.',
+        tagline: 'A personal invitation with your wedding colors, entourage, and gift details.',
         price: 179,
         foundingPrice: 129,
         delivery: 'Ready in 7–10 days',
-        revisions: '2 revision rounds',
-        liveFor: 'Live for 12 months',
-        bestFor: 'Most couples — the complete version.',
+        bestFor: 'Couples who want a personalized invitation.',
         features: [
-          'Everything in Essential',
-          'Our Story with photos — 3 chapters',
-          'Gift and registry QR codes — Venmo / Zelle',
+          'One-page invitation',
+          'Your names, date, photo, and countdown',
+          'Venue, map link, and dress code',
+          'Day timeline',
+          'Burmese + English toggle',
+          'One link to share with all your guests',
+          'Gift and registry QR codes, Venmo / Zelle',
           'Entourage section',
           'Colors matched to your wedding palette',
-          'Burmese + English version',
-          'RSVP replies collected in a sheet for you',
         ],
       },
       {
-        id: 'bespoke',
-        name: 'Bespoke',
-        tagline: 'Designed from scratch — a piece no other couple will have.',
+        id: 'premium',
+        name: 'Premium',
+        tagline: 'Designed from scratch, with a story only you can tell.',
         price: 349,
         foundingPrice: 249,
         delivery: 'Ready in 2–3 weeks',
-        revisions: '3 revision rounds',
-        liveFor: 'Live for 12 months',
         bestFor: 'Couples who want something truly their own.',
         features: [
-          'Everything in Signature',
-          'Fully custom design, not a theme',
-          'Multi-day events — engagement, wedding, farewell brunch',
-          'Photo-booth QR for your guests',
-          'Guest photo upload gallery',
+          'Your names, date, photo, and countdown',
+          'Venue, map link, and dress code',
+          'Day timeline',
+          'Burmese + English toggle',
+          'One link to share with all your guests',
+          'Gift and registry QR codes, Venmo / Zelle',
+          'Entourage section',
+          'Colors matched to your wedding palette',
+          'Our Story with photos, 3 chapters',
+          'RSVP form with replies collected in a sheet for you',
+          'Multi-day events: engagement, wedding, farewell brunch',
           'Priority delivery',
         ],
       },
@@ -327,23 +334,23 @@ export const siteContent = {
       excludes: 'Not included',
       design: 'Design approach',
       bestFor: 'Best for',
-      demoNotice: 'Interactive sample only. RSVP replies are not sent or saved to a sheet. QR blocks are placeholders. Guest photos stay in this browser preview and are not uploaded.',
+      demoNotice: 'Interactive sample only. RSVP replies are not sent or saved to a sheet. QR blocks are placeholders.',
       scrollHint: 'Scroll inside the invitation to explore every section.',
       popular: 'Most popular',
       tiers: {
         essential: {
           design: 'Classic Ivory, as-is. Ivory and cream lead with soft, minimal gold. No palette matching.',
-          summary: 'One page, one celebration, and a simple RSVP.',
-          excludes: ['Our Story', 'Entourage', 'Registry / gift QR codes', 'Palette matching', 'RSVP replies collected in a sheet'],
+          summary: 'One page with all your celebration details.',
+          excludes: ['Our Story', 'Entourage', 'Registry / gift QR codes', 'Palette matching', 'RSVP'],
         },
         signature: {
           design: 'Burmese Gold on ivory and cream, with gold and deep gold leading. Colors matched to your own wedding palette.',
-          summary: 'The full invitation: your story, your people, your gifts, and RSVP replies collected in a sheet.',
-          excludes: ['Design from scratch', 'Multi-day events', 'Photo-booth QR', 'Guest photo uploads', 'Priority delivery'],
+          summary: 'Your celebration details, your people, and your gifts, with colors matched to your wedding palette.',
+          excludes: ['Our Story', 'RSVP', 'Design from scratch', 'Multi-day events', 'Priority delivery'],
         },
-        bespoke: {
-          design: 'Designed from scratch around your story, venue, and photos. Blush, sage, and gold are only this demo’s look — Bespoke has no fixed palette.',
-          summary: 'A fully custom design with multi-day celebrations, guest participation, and priority delivery.',
+        premium: {
+          design: 'Designed from scratch around your story, venue, and photos. Blush, sage, and gold are only this demo’s look. Premium has no fixed palette.',
+          summary: 'A fully custom design with multi-day celebrations and priority delivery.',
           excludes: [],
         },
       },
@@ -359,7 +366,7 @@ export const siteContent = {
         city: 'San Jose, California',
         theme: 'Classic Ivory',
         themeNote: 'Clean, bright, and timeless.',
-        dressCode: 'Garden formal — soft colors, no white please.',
+        dressCode: 'Garden formal, soft colors, no white please.',
         dressCodeMy: 'ဥယျာဉ်မင်္ဂလာပွဲနဲ့ လိုက်ဖက်တဲ့ ပွဲတက်ဝတ်စုံ၊ အရောင်နုနုလေးတွေ ဝတ်ပေးပါနော်။ အဖြူရောင်တော့ ရှောင်ပေးပါ။',
         timeline: [
           { time: '4:00 PM', title: 'Guests arrive', detail: 'Welcome drinks and soft music in the garden.', titleMy: 'ဧည့်သည်များ ရောက်လာခြင်း', detailMy: 'ဥယျာဉ်တွင် ကြိုဆိုဧည့်ခံခြင်း' },
@@ -380,8 +387,8 @@ export const siteContent = {
         venue: 'The Grand Hall',
         city: 'Los Angeles, California',
         theme: 'Burmese Gold',
-        themeNote: 'Warm gold, deep and elegant — made for Burmese weddings.',
-        dressCode: 'Formal — gold and jewel tones welcome, no white please.',
+        themeNote: 'Warm gold, deep and elegant, made for Burmese weddings.',
+        dressCode: 'Formal, gold and jewel tones welcome, no white please.',
         dressCodeMy: 'ပွဲတက်ဝတ်စုံ ဝတ်ပေးပါနော်။ ရွှေရောင်နဲ့ ကျောက်မျက်ရတနာအရောင်လေးတွေ ဝတ်လာနိုင်ပါတယ်။ အဖြူရောင်တော့ ရှောင်ပေးပါ။',
         timeline: [
           { time: '4:00 PM', title: 'Guests arrive', detail: 'Welcome drinks and soft music.', titleMy: 'ဧည့်သည်များ ရောက်လာခြင်း', detailMy: 'ကြိုဆိုဧည့်ခံခြင်း' },
@@ -406,16 +413,16 @@ export const siteContent = {
           'သင်တို့ ရောက်လာခြင်းကပင် အကောင်းဆုံး လက်ဆောင်ပါ။ ပေးချင်ပါက ကျွန်ုပ်တို့ အနာဂတ်အတွက် ကူညီပေးနိုင်ပါတယ်။',
       },
       {
-        tierId: 'bespoke',
+        tierId: 'premium',
         names: 'Su & Kyaw',
         dateLabel: 'Saturday, September 18, 2027',
         dateLabelMy: '၂၀၂၇ ခုနှစ်၊ စက်တင်ဘာလ ၁၈ ရက်၊ စနေနေ့',
         dateISO: '2027-09-18T16:00:00',
         venue: 'The Rosewood Estate',
         city: 'Seattle, Washington',
-        theme: 'Custom — made for Su & Kyaw',
+        theme: 'Custom, made for Su & Kyaw',
         themeNote: 'A one-of-a-kind design, drawn around their story.',
-        dressCode: 'Black tie optional — come as your most elegant self.',
+        dressCode: 'Black tie optional, come as your most elegant self.',
         dressCodeMy: 'ညစာစားပွဲတက် ဝတ်စုံကို နှစ်သက်သလို ရွေးဝတ်နိုင်ပါတယ်။ ကိုယ့်စိတ်ကြိုက် အလှဆုံး ပြင်ဆင်လာခဲ့ပါနော်။',
         timeline: [
           { time: '4:00 PM', title: 'Guests arrive', detail: 'Champagne on the terrace.', titleMy: 'ဧည့်သည်များ ရောက်လာခြင်း', detailMy: 'လသာဆောင်၌ ရှမ်ပိန်' },
@@ -426,7 +433,7 @@ export const siteContent = {
         story: [
           { year: '2019', title: 'A rainy first meeting', text: 'One shared umbrella, one long conversation, and the rest is history.', titleMy: 'မိုးရွာတဲ့နေ့က ပထမဆုံး တွေ့ဆုံခြင်း', textMy: 'ထီးတစ်လက်ကို မျှဝေသုံးခဲ့ခြင်း' },
           { year: '2023', title: 'Across the country', text: 'Two cities, a thousand calls, and a love that only grew.', titleMy: 'နိုင်ငံအနှံ့', textMy: 'မြို့နှစ်မြို့၊ ဖုန်းအကြိမ်ရေ ထောင်ချီ' },
-          { year: '2026', title: 'She said yes', text: 'On a quiet beach at sunset — the start of forever.', titleMy: 'သူမ လက်ခံခဲ့သည်', textMy: 'နေဝင်ချိန် ကမ်းခြေမှာ' },
+          { year: '2026', title: 'She said yes', text: 'On a quiet beach at sunset, the start of forever.', titleMy: 'သူမ လက်ခံခဲ့သည်', textMy: 'နေဝင်ချိန် ကမ်းခြေမှာ' },
         ],
         entourage: [
           { role: 'Parents of the bride', names: 'U Than Htun & Daw Khin Myo', roleMy: 'သတို့သမီး၏ မိဘများ' },
@@ -443,17 +450,9 @@ export const siteContent = {
           { date: 'Saturday, September 18', dateMy: 'စက်တင်ဘာလ ၁၈ ရက်၊ စနေနေ့', title: 'Wedding ceremony & reception', detail: 'The main celebration at The Rosewood Estate.', titleMy: 'မင်္ဂလာပွဲနှင့် ဧည့်ခံပွဲ', detailMy: 'Rosewood Estate ၌ အဓိက ပွဲတော်' },
           { date: 'Sunday, September 19', dateMy: 'စက်တင်ဘာလ ၁၉ ရက်၊ တနင်္ဂနွေနေ့', title: 'Farewell brunch', detail: 'A slow morning together before everyone heads home.', titleMy: 'နှုတ်ဆက်နေ့လည်စာ', detailMy: 'အားလုံး အိမ်ပြန်မသွားမီ နံနက်စာ' },
         ],
-        photoBoothNote:
-          'On your live invitation, guests can scan a photo-booth QR code. This sample block is a placeholder and cannot be scanned.',
-        photoBoothNoteMy:
-          'တကယ့်ဖိတ်စာမှာ ဓာတ်ပုံခန်း QR ကုဒ်ကို စကင်ဖတ်နိုင်ပါတယ်။ ဒီနမူနာမှာတော့ နေရာပြထားတာသာဖြစ်ပြီး စကင်ဖတ်လို့ မရသေးပါ။',
-        guestPhotosNote:
-          'Try selecting photos to preview the guest gallery. Demo only: photos stay in this browser and are not uploaded or saved.',
-        guestPhotosNoteMy:
-          'ဓာတ်ပုံလေးတွေ ရွေးပြီး နမူနာပြခန်းကို စမ်းကြည့်နိုင်ပါတယ်။ ဒီဘရောက်ဇာမှာပဲ ပြထားတာဖြစ်ပြီး ဘယ်နေရာကိုမှ မတင်ပါ၊ မသိမ်းပါ။',
       },
     ] as DemoCouple[],
-    // DRAFT — rewrite in your own natural Burmese.
+    // DRAFT, rewrite in your own natural Burmese.
     // These labels power the Burmese / English toggle on every demo.
     burmeseLabels: {
       invitation: 'ဖိတ်စာ',
@@ -461,9 +460,9 @@ export const siteContent = {
       mapLink: 'မြေပုံမှာ ကြည့်မယ်',
       attendance: 'တက်ရောက်နိုင်ပါသလား',
       storyPhoto: 'အချစ်ဇာတ်လမ်း ဓာတ်ပုံ {number}',
-      rsvpNoteBasic: 'နမူနာဖောင်လေးပါ — အဖြေကို မပို့ပါ၊ မသိမ်းပါ။ Essential မှာ RSVP အဖြေတွေကို စာရင်းထဲ စုဆောင်းပေးခြင်း မပါဝင်ပါ။',
-      giftQrVenmo: 'Venmo QR နမူနာ — စကင်ဖတ်မရပါ',
-      giftQrZelle: 'Zelle QR နမူနာ — စကင်ဖတ်မရပါ',
+      rsvpNoteBasic: 'နမူနာဖောင်လေးပါ. အဖြေကို မပို့ပါ၊ မသိမ်းပါ။ Essential မှာ RSVP အဖြေတွေကို စာရင်းထဲ စုဆောင်းပေးခြင်း မပါဝင်ပါ။',
+      giftQrVenmo: 'Venmo QR နမူနာ. စကင်ဖတ်မရပါ',
+      giftQrZelle: 'Zelle QR နမူနာ. စကင်ဖတ်မရပါ',
       venue: 'မင်္ဂလာပွဲ ကျင်းပမည့်နေရာ',
       timeline: 'မင်္ဂလာပွဲ အစီအစဉ်',
       ourStory: 'တို့နှစ်ယောက်ရဲ့ အချစ်ဇာတ်လမ်း',
@@ -475,18 +474,13 @@ export const siteContent = {
       seconds: 'စက္ကန့်',
       entourage: 'သတို့သား၊ သတို့သမီး အရံများ',
       gifts: 'လက်ဆောင်များ',
-      photoBooth: 'ဓာတ်ပုံခန်း',
-      threeDays: 'သုံးရက်တာ ပွဲတော်များ',
-      guestPhotos: 'ဧည့်သည်များ၏ ဓာတ်ပုံများ',
-      tapToAddPhotos: 'ဓာတ်ပုံထည့်ရန် နှိပ်ပါ',
+      eventsTimeline: 'ပွဲအစီအစဉ်',
       giftQr: 'လက်ဆောင် QR ကုဒ် (နမူနာ)',
-      photoBoothQr: 'ဓာတ်ပုံခန်း QR (နမူနာ)',
-      couplePhoto: 'စုံတွဲဓာတ်ပုံ — အစစ်ဖြင့် အစားထိုးပါ',
+      couplePhoto: 'စုံတွဲဓာတ်ပုံ. အစစ်ဖြင့် အစားထိုးပါ',
       storyPhoto1: 'ဇာတ်လမ်း ဓာတ်ပုံ ၁',
       storyPhoto2: 'ဇာတ်လမ်း ဓာတ်ပုံ ၂',
-      guestUploadAlt: 'ဧည့်သည် တင်ထားသော ဓာတ်ပုံ',
       rsvpHeading: 'RSVP',
-      rsvpNote: 'နမူနာဖောင်လေးပါ — အဖြေကို မပို့ပါ၊ မသိမ်းပါ။ Signature နဲ့ Bespoke ရဲ့ တကယ့်ဖိတ်စာကို ချိတ်ဆက်ပြီးမှ အဖြေတွေကို စာရင်းထဲ စုဆောင်းပေးနိုင်ပါတယ်။',
+      rsvpNote: 'နမူနာဖောင်လေးပါ. အဖြေကို မပို့ပါ၊ မသိမ်းပါ။ Premium ရဲ့ တကယ့်ဖိတ်စာကို ချိတ်ဆက်ပြီးမှ အဖြေတွေကို စာရင်းထဲ စုဆောင်းပေးနိုင်ပါတယ်။',
       rsvpNamePlaceholder: 'အမည်',
       rsvpAccept: 'တက်ရောက်ပါမယ်',
       rsvpDecline: 'မတက်ရောက်နိုင်ပါ',
@@ -496,41 +490,36 @@ export const siteContent = {
     },
     /** Labels used inside the demo invitations. */
     labels: {
-      invitationPreview: 'Invitation preview — scroll to explore',
+      invitationPreview: 'Invitation preview, scroll to explore',
       dressCode: 'Dress code',
       mapLink: 'View on map',
       attendance: 'Will you attend?',
       storyPhoto: 'Story photo {number}',
-      giftQrVenmo: 'Venmo QR placeholder — not scannable',
-      giftQrZelle: 'Zelle QR placeholder — not scannable',
+      giftQrVenmo: 'Venmo QR placeholder, not scannable',
+      giftQrZelle: 'Zelle QR placeholder, not scannable',
       countdownHeading: 'Counting down to the day',
       countdownUnits: ['Days', 'Hours', 'Minutes', 'Seconds'],
       coverLine: 'Together with their families',
-      // DRAFT — rewrite in your own natural Burmese
+      // DRAFT, rewrite in your own natural Burmese
       coverLineMyanmar: 'မိသားစုများနှင့်အတူ',
-      toggleToBurmese: 'မြန်မာ — Read in Burmese',
-      toggleToEnglish: 'English — Read in English',
+      toggleToBurmese: 'မြန်မာ. Read in Burmese',
+      toggleToEnglish: 'English. Read in English',
       venue: 'Venue',
       timelineHeading: 'The day',
       ourStory: 'Our Story',
       gifts: 'Gifts',
       entourage: 'Entourage',
-      photoBooth: 'Photo booth',
-      threeDays: 'Three days of celebration',
-      guestPhotos: 'Guest photos',
-      tapToAddPhotos: 'Tap to add your photos',
-      couplePhoto: 'Couple photo — replace with real photo',
+      eventsTimeline: 'The Timeline',
+      couplePhoto: 'Couple photo, replace with real photo',
       storyPhoto1: 'Story photo 1',
       storyPhoto2: 'Story photo 2',
       giftQr: 'Gift QR code (sample)',
-      photoBoothQr: 'Photo-booth QR (sample)',
-      guestUploadAlt: 'Guest upload',
     },
     /** The demo RSVP form inside each invitation. It sends nothing. */
     rsvp: {
       heading: 'RSVP',
-      note: 'Demo form — no replies are sent or saved. Signature and Bespoke include RSVP replies collected in a sheet once the live invitation is connected.',
-      noteBasic: 'Demo form — no replies are sent or saved. Essential includes a simple RSVP form; replies collected in a sheet are not included.',
+      note: 'Demo form, no replies are sent or saved. Premium includes RSVP replies collected in a sheet once the live invitation is connected.',
+      noteBasic: 'Demo form, no replies are sent or saved. RSVP is included in Premium only.',
       namePlaceholder: 'Your name',
       options: ['Joyfully accepts', 'Regretfully declines'],
       submit: 'Send RSVP',
@@ -544,26 +533,27 @@ export const siteContent = {
   },
 
   faq: {
+    eyebrow: 'LOVE THE DETAILS? SO DO WE.',
     heading: 'A few things you might be wondering',
     subheading: 'The things couples ask us most.',
     items: [
       {
         question: 'What should we prepare before we start?',
-        answer: 'Bring your names, wedding date and time, venue address, dress code, and a favorite photo. For Signature and Bespoke, send your story, entourage names, and gift details too. We’ll help organize everything during the build.',
+        answer: 'Bring your names, wedding date and time, venue address, dress code, and a favorite photo. For Signature and Premium, send entourage names and gift details too. For Premium, include your story and RSVP preferences. We’ll help organize everything during the build.',
       },
       {
         question: 'Can our invitation be in Burmese and English?',
-        answer: 'Yes. Every tier, including Essential, includes Burmese and English versions. Send your preferred wording in either language, or both, and review names, spelling, and translations with us before your invitation goes live.',
+        answer: 'Yes. Every tier, including Essential, includes a Burmese + English toggle. Send your preferred wording in either language, or both, and review names, spelling, and translations with us before your invitation goes live.',
       },
       {
         question: 'What exactly do I get?',
         answer:
-          'A beautiful digital invitation at your own link — your names, date, photos, venue, timeline, dress code, and an RSVP form your guests can use on their phone. Signature adds your story, entourage, and gift section. Bespoke is designed from scratch around you, with extra events and a guest photo gallery.',
+          'A beautiful digital invitation at your own link with your names, date, photos, venue, timeline, and dress code for guests to view on their phone. Signature adds entourage, gifts, and colors matched to your wedding palette. Premium adds Our Story with photos and RSVP replies collected in a sheet, with a fully custom design, extra events, and priority delivery.',
       },
       {
         question: 'How does ordering work?',
         answer:
-          'Message us on Facebook and tell us your date and which tier you want. We hold your spot with a 50% deposit. Then send your details — names, date, venue, photos, and story — and we build your invitation. You review it, we make your changes, and then you share the link.',
+          'Message us on Facebook and tell us your date and which tier you want. We hold your spot with a 50% deposit. Then send your details, including names, date, venue, and photos, and we build your invitation. You review it, we make your changes, and then you share the link.',
       },
       {
         question: 'How do I pay?',
@@ -573,34 +563,30 @@ export const siteContent = {
       {
         question: 'How long does it take?',
         answer:
-          'Essential is ready in 3–5 days, Signature in 7–10 days, and Bespoke in 2–3 weeks. Need it faster? Ask us about rush delivery when you book.',
+          'Essential is ready in 3–5 days, Signature in 7–10 days, and Premium in 2–3 weeks. Need it faster? Ask us about rush delivery when you book.',
       },
       {
         question: 'Can I ask for changes?',
         answer:
-          'Yes. Each tier includes revision rounds — 1 for Essential, 2 for Signature, 3 for Bespoke. A revision round is one set of design changes, like a new photo, a different layout, or a color change. Changes to the words — names, times, spellings — are always free until the day.',
-      },
-      {
-        question: 'How long does my invitation stay live?',
-        answer:
-          'Essential stays live for 6 months, Signature and Bespoke for 12 months. After that you can extend it for a small yearly fee, and we keep a copy for you either way.',
+          'Yes. You’ll review your invitation with us before it goes live so we can refine the details together. Changes to wording, including names, times, and spellings, are always free until the day.',
       },
     ] as FaqItem[],
   },
 
   contact: {
+    eyebrow: 'YOUR NEXT CHAPTER STARTS WITH A HELLO',
     heading: 'Let’s make something worth sharing',
-    // DRAFT — rewrite in your own natural Burmese
+    // DRAFT, rewrite in your own natural Burmese
     headingMyanmar: 'ဆက်သွယ်လိုက်ပါ',
-    text: 'Tell us your date and which tier you love. We reply on Facebook Messenger, usually within a day — and the first 10 couples get founding prices.',
+    text: 'Tell us your date and which tier you love. We reply on Facebook Messenger, usually within a day, and the first 10 couples get founding prices.',
     buttonLabel: 'Message us on Facebook',
-    note: 'No account or app needed for your guests — only for you to reach us.',
-    /** TODO: replace this with your real Facebook Page address, e.g. https://m.me/clickthevow */
+    note: 'No account or app needed for your guests, only for you to reach us.',
+    /** TODO: replace this with your real Facebook Page address, e.g, https://m.me/clickthevow */
     messengerUrl: 'https://m.me/REPLACE-WITH-YOUR-PAGE',
   },
 
   footer: {
-    line: 'Click the Vow — digital wedding invitations, made with love for Burmese couples in the USA and around the world.',
+    line: 'Click the Vow: digital wedding invitations, made with love for Burmese couples in the USA and around the world.',
     note: 'Prices in US dollars. One payment, no subscription.',
   },
 }

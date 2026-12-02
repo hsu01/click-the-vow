@@ -1,4 +1,4 @@
-import { Check, Clock, RefreshCw, CalendarDays, Star } from 'lucide-react'
+import { Check, Clock, Star } from 'lucide-react'
 import { siteContent } from '../content'
 
 export default function Tiers() {
@@ -7,6 +7,7 @@ export default function Tiers() {
   return (
     <section id="pricing" className="bg-ivory py-16 md:py-20">
       <div className="mx-auto max-w-6xl px-6">
+        <p className="eyebrow section-eyebrow">{tiers.eyebrow}</p>
         <h2 className="text-center font-display text-3xl font-bold text-ink md:text-4xl">
           {tiers.heading}
         </h2>
@@ -26,7 +27,8 @@ export default function Tiers() {
             return (
               <div
                 key={tier.id}
-                className={`relative flex flex-col rounded-2xl p-7 shadow-sm ${
+                data-tier={tier.id}
+                className={`tier-card relative flex flex-col rounded-2xl p-7 shadow-sm ${
                   popular
                     ? 'bg-ink text-ivory ring-2 ring-gold md:-translate-y-2'
                     : 'bg-cream text-ink ring-1 ring-sand'
@@ -70,12 +72,6 @@ export default function Tiers() {
                 >
                   <p className="flex items-center gap-2">
                     <Clock className="h-4 w-4" /> {tier.delivery}
-                  </p>
-                  <p className="flex items-center gap-2">
-                    <RefreshCw className="h-4 w-4" /> {tier.revisions}
-                  </p>
-                  <p className="flex items-center gap-2">
-                    <CalendarDays className="h-4 w-4" /> {tier.liveFor}
                   </p>
                 </div>
                 <p

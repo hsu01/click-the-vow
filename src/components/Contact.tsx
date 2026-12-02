@@ -1,4 +1,5 @@
 import { MessageCircle } from 'lucide-react'
+import { Bow, Flower } from './StudioDoodles'
 import { siteContent } from '../content'
 
 export default function Contact() {
@@ -6,7 +7,9 @@ export default function Contact() {
 
   return (
     <section id="contact" className="bg-ink py-16 text-center text-ivory md:py-20">
-      <div className="mx-auto max-w-2xl px-6">
+      <Bow className="contact-bow"/><Flower className="contact-flower"/>
+      <div className="contact-copy mx-auto max-w-2xl px-6">
+        <p className="eyebrow section-eyebrow">{contact.eyebrow}</p>
         <h2 className="font-display text-3xl font-bold md:text-4xl">{contact.heading}</h2>
         <p className="mt-2 font-display text-xl italic text-gold-soft">
           {contact.headingMyanmar}

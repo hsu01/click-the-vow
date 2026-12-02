@@ -1,12 +1,11 @@
-import { useEffect, useRef, useState } from 'react'
-import type { ChangeEvent, FormEvent } from 'react'
+import { useEffect, useState } from 'react'
+import type { FormEvent } from 'react'
 import {
   CalendarDays,
   Camera,
   Clock,
   Gift,
   Heart,
-  ImagePlus,
   Languages,
   MapPin,
   Users,
@@ -146,51 +145,10 @@ function DemoRsvp({ names, lang, tierId }: { names: string; lang: 'en' | 'my'; t
   )
 }
 
-function GuestPhotoUpload({ note, lang }: { note: string; lang: 'en' | 'my' }) {
-  const labels = siteContent.demos.labels
-  const my = siteContent.demos.burmeseLabels
-  const [photos, setPhotos] = useState<string[]>([])
-  const photoUrls = useRef<string[]>([])
-  useEffect(() => () => photoUrls.current.forEach(url => URL.revokeObjectURL(url)), [])
-
-  const onFiles = (e: ChangeEvent<HTMLInputElement>) => {
-    const files = Array.from(e.target.files ?? [])
-    const urls = files.filter(file => file.type.startsWith('image/')).map(file => URL.createObjectURL(file))
-    photoUrls.current.push(...urls)
-    setPhotos(prev => [...prev, ...urls])
-    e.target.value = ''
-  }
-
-  return (
-    <div className="rounded-xl bg-cream p-4">
-      <h4 className="flex items-center gap-2 font-display text-lg font-bold text-ink">
-        <ImagePlus className="h-4 w-4 text-gold-deep" /> {lang === 'my' ? my.guestPhotos : labels.guestPhotos}
-      </h4>
-      <p className="mt-1 text-xs text-ink-soft">{note}</p>
-      <label className="mt-3 block cursor-pointer rounded-xl border-2 border-dashed border-gold-soft bg-white p-4 text-center text-sm font-medium text-gold-deep hover:bg-ivory">
-        {lang === 'my' ? my.tapToAddPhotos : labels.tapToAddPhotos}
-        <input type="file" accept="image/*" multiple className="hidden" onChange={onFiles} />
-      </label>
-      {photos.length > 0 && (
-        <div className="mt-3 grid grid-cols-3 gap-2">
-          {photos.map((src) => (
-            <img
-              key={src}
-              src={src}
-              alt={lang === 'my' ? my.guestUploadAlt : labels.guestUploadAlt}
-              className="h-20 w-full rounded-lg object-cover"
-            />
-          ))}
-        </div>
-      )}
-    </div>
-  )
-}
-
 export function DemoInvitation({ couple, initialLanguage = 'en' }: { couple: DemoCouple; initialLanguage?: 'en' | 'my' }) {
   const { burmeseLabels, labels } = siteContent.demos
   const [lang, setLang] = useState<'en' | 'my'>(initialLanguage)
-  const isBespoke = couple.tierId === 'bespoke'
+  const isPremium = couple.tierId === 'premium'
   const hasSignature = couple.tierId !== 'essential'
 
   const label = (en: string, my: string) => (lang === 'my' ? my : en)
@@ -265,12 +223,12 @@ export function DemoInvitation({ couple, initialLanguage = 'en' }: { couple: Dem
         </div>
       </div>
 
-      {/* bespoke extra events */}
-      {isBespoke && couple.events && (
+      {/* premium extra events */}
+      {isPremium && couple.events && (
         <div className="text-left">
           <p className="text-center font-display text-lg font-bold text-ink">
             <CalendarDays className="mr-1 inline h-4 w-4 text-gold-deep" />
-            {label(labels.threeDays, burmeseLabels.threeDays)}
+            {label(labels.eventsTimeline, burmeseLabels.eventsTimeline)}
           </p>
           <div className="mt-2 space-y-2">
             {couple.events.map((event) => (
@@ -287,7 +245,7 @@ export function DemoInvitation({ couple, initialLanguage = 'en' }: { couple: Dem
       )}
 
       {/* signature story + entourage + registry */}
-      {hasSignature && couple.story.length > 0 && (
+      {isPremium && couple.story.length > 0 && (
         <div className="text-left">
           <p className="text-center font-display text-lg font-bold text-ink">
             {label(labels.ourStory, burmeseLabels.ourStory)}
@@ -333,28 +291,7 @@ export function DemoInvitation({ couple, initialLanguage = 'en' }: { couple: Dem
         </div>
       )}
 
-      <DemoRsvp names={couple.names} lang={lang} tierId={couple.tierId} />
-
-      {isBespoke && couple.photoBoothNote && (
-        <div className="rounded-xl bg-cream p-4">
-          <p className="flex items-center justify-center gap-1.5 font-display text-lg font-bold text-ink">
-            <Camera className="h-4 w-4 text-gold-deep" /> {label(labels.photoBooth, burmeseLabels.photoBooth)}
-          </p>
-          <p className="mt-1 text-xs text-ink-soft">{myText(couple.photoBoothNote ?? '', couple.photoBoothNoteMy)}</p>
-          <div className="mx-auto mt-3 flex h-20 w-20 items-center justify-center rounded-lg bg-white ring-1 ring-sand">
-            <p className="px-2 text-center text-[10px] font-medium text-ink-soft">
-              {label(labels.photoBoothQr, burmeseLabels.photoBoothQr)}
-            </p>
-          </div>
-        </div>
-      )}
-
-      {isBespoke && couple.guestPhotosNote && (
-        <GuestPhotoUpload
-          note={myText(couple.guestPhotosNote, couple.guestPhotosNoteMy)}
-          lang={lang}
-        />
-      )}
+      {isPremium && <DemoRsvp names={couple.names} lang={lang} tierId={couple.tierId} />}
 
       <p className="flex items-center justify-center gap-1 pb-2 text-xs text-ink-soft">
         <Heart className="h-3 w-3 text-gold" fill="currentColor" />
@@ -366,7 +303,7 @@ export function DemoInvitation({ couple, initialLanguage = 'en' }: { couple: Dem
 
 export default function DemoShowcase() {
   const { demos, tiers } = siteContent
-  const [activeId, setActiveId] = useState<'essential' | 'signature' | 'bespoke'>(
+  const [activeId, setActiveId] = useState<'essential' | 'signature' | 'premium'>(
     'signature',
   )
   const couple = demos.couples.find((c) => c.tierId === activeId) ?? demos.couples[0]
@@ -449,7 +386,7 @@ export default function DemoShowcase() {
             {preview.excludes.length > 0 && <div className="mt-5 border-t border-sand pt-4"><p className="text-xs font-semibold uppercase tracking-wide text-ink-soft">{demos.preview.excludes}</p><ul className="mt-2 space-y-1">{preview.excludes.map(item => <li key={item} className="text-xs text-ink-soft">{item}</li>)}</ul></div>}
             <p className="mt-4 text-sm text-ink"><strong>{demos.preview.bestFor}: </strong>{tier.bestFor}</p>
             <p className="mt-4 text-sm text-ink-soft">
-              {tier.delivery} · {tier.revisions} · {tier.liveFor}
+              {tier.delivery}
             </p>
             <p className="mt-3 text-xs text-ink-soft">{tiers.foundingNote}</p>
             <p className="mt-3 text-xs text-ink-soft">{tiers.paymentNote}</p>

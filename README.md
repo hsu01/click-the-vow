@@ -106,7 +106,7 @@ click-the-vow/
 │       ├── Hero.tsx            # Top banner + navigation
 │       ├── HowItWorks.tsx      # The 3 steps
 │       ├── Tiers.tsx           # Pricing cards ($79 / $179 / $349)
-│       ├── DemoShowcase.tsx    # Live demo invitations in phone frames
+│       ├── DemoShowcase.tsx    # Retained preview component (not on homepage)
 │       ├── Faq.tsx             # Questions + answers
 │       ├── Contact.tsx         # Messenger button
 │       └── Footer.tsx          # Bottom of the page
@@ -119,24 +119,26 @@ click-the-vow/
 | --- | --- | --- |
 | Essential | $79 | $59 |
 | Signature | $179 | $129 |
-| Bespoke | $349 | $249 |
+| Premium | $349 | $249 |
 
 To change a price, edit the numbers in `src/content.ts` under `tiers`.
 
-## Tier preview checks
+## Repository scope
 
-Run `npm run check:previews` to check all three previews in English and
-Burmese, tier section visibility, prices, map links, dress codes, and the
-homepage/About route rendering. Run `npx tsc --noEmit` for type checks.
+This repository contains the **Click the Vow studio website**: the homepage,
+About page, package pricing, FAQs, and contact links. Couple-order templates
+belong in separate package repositories.
 
-Invitation previews have a scoped ivory/gold design system so studio branding
-changes do not change their palettes. Essential uses Classic Ivory as-is;
-Signature uses Burmese Gold; Bespoke's blush/sage/gold styling is only an
-example of a custom design.
+The sample invitation links open https://thinzarandhein.com/.
 
-RSVP forms are demos and send or save nothing. Signature/Bespoke sheet
-collection requires a connected live invitation. QR blocks are explicitly
-labeled placeholders. Guest photos only preview locally and are not uploaded.
+## Checks
 
-This checkout contains the studio website and its previews; it does not contain
-a separate `templates/invitation/` application or `src/config.ts` for one.
+```sh
+npx tsc --noEmit
+npm run check:previews
+npm run build
+```
+
+The preview checks cover the retained internal invitation preview component,
+package feature visibility, prices, and homepage/About route rendering.
+The preview section is not displayed on the public homepage.

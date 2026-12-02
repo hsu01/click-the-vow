@@ -1,11 +1,11 @@
-import { useEffect, useState } from 'react'
-import { ArrowRight, ArrowUpRight, Heart, Languages } from 'lucide-react'
+import { useEffect } from 'react'
+import { ArrowRight, ArrowUpRight, Heart } from 'lucide-react'
 import { siteContent } from '../content'
 import Navigation from './Navigation'
 import Footer from './Footer'
 
 export default function About() {
-  const [language, setLanguage] = useState<'en' | 'my'>('en')
+  const language = 'en' as const
   const content = siteContent.about[language]
   useEffect(() => {
     const previousTitle = document.title
@@ -25,7 +25,6 @@ export default function About() {
     <header className="studio-header"><Navigation about language={language}/></header>
     <main id="about-main">
       <section className="about-hero" aria-labelledby="about-title">
-        <div className="about-language"><button className="text-link" onClick={() => setLanguage(language === 'en' ? 'my' : 'en')}><Languages size={16}/>{content.toggle}</button></div>
         <p className="eyebrow">{content.eyebrow}</p>
         <h1 id="about-title">{content.hero}</h1>
         <p className="about-intro">{content.intro}</p>
